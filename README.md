@@ -1,4 +1,4 @@
-<h1 align="center">portscan</h1>
+<h1 align="center">Portscan</h1>
 
 <h4 align="center">Scanner de portas TCP simples e rápido, escrito em Python.</h4>
 
