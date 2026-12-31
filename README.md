@@ -1,71 +1,78 @@
-<h1 align="center">Portscan</h1>
+<div align="center">
 
-<h4 align="center">Scanner de portas TCP simples e rápido, escrito em Python.</h4>
+# 🔍 ScanPort
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.6%2B-blue" alt="Python 3.6+">
-  <img src="https://img.shields.io/badge/depend%C3%AAncias-nenhuma-brightgreen" alt="Sem dependências">
-</p>
+**Descubra portas TCP abertas em um host, direto pelo terminal.**
 
-<p align="center">
-  <a href="#recursos">Recursos</a> •
-  <a href="#instalação">Instalação</a> •
-  <a href="#uso">Uso</a> •
-  <a href="#aviso-legal">Aviso legal</a>
-</p>
+![Python](https://img.shields.io/badge/Python-3.6%2B-blue?logo=python&logoColor=white)
+![Interface](https://img.shields.io/badge/interface-CLI-black)
 
----
+[Instalação](#-instalação) • [Uso](#-uso) • [Como funciona](#-como-funciona) • [Roadmap](#-roadmap)
 
-O `portscan` verifica quais portas TCP de um host estão abertas, usando apenas a biblioteca padrão do Python.
+</div>
 
-## Recursos
+> [!WARNING]
+> Use apenas em máquinas suas ou com autorização explícita para testar.
 
-- Varredura das portas mais comuns por padrão
-- Varredura completa (1–65535) com `-f` ou `--full`
-- Até 100 conexões em paralelo
-- Aceita IP ou nome de host
-- Saída em tabela, ordenada por porta
+## ✨ Funcionalidades
 
-## Instalação
+- 🎯 Varredura das portas mais comuns
+- 🌐 Varredura completa (1–65535)
+- ⚡ Até 100 conexões em paralelo
+- 🏷️ Nome provável do serviço de cada porta
+- 🪶 Sem dependências externas
 
-```sh
-git clone https://github.com/SEU_USUARIO/portscan.git
-cd portscan
+## 📦 Instalação
+
+```bash
+git clone https://github.com/SEU_USUARIO/scanport.git
+cd scanport
 ```
 
-## Uso
+## 🚀 Uso
 
-```sh
-python3 portscan.py -h
+```bash
+python3 portscan.py HOST [-f]
 ```
 
-```console
-Uso: python3 portscan.py <host> [-f]
-```
+| Cenário | Comando | Portas |
+|---|---|---|
+| Rápido (padrão) | `python3 portscan.py 127.0.0.1` | as mais comuns |
+| Completo | `python3 portscan.py 127.0.0.1 -f` | 65.535 |
+| Ajuda | `python3 portscan.py -h` | nenhuma |
 
-| Opção | Descrição |
-|---|---|
-| `<host>` | IP ou nome do alvo (deve ser o primeiro argumento) |
-| `-f`, `--full` | Testa todas as portas |
-| `-h`, `--help` | Mostra a ajuda |
+Exemplo de execução (valores ilustrativos):
 
-### Exemplos
-
-```sh
-python3 portscan.py 127.0.0.1
-python3 portscan.py 127.0.0.1 --full
-```
-
-Exemplo de saída (ilustrativo):
-
-```console
+```text
 PORTA          SERVIÇO
 22/tcp         ssh
 80/tcp         http
 ```
 
-> O nome do serviço é indicado pelo número da porta. Não há detecção real do serviço.
+## ⚙️ Como funciona
 
-## Aviso legal
+1. Converte o nome do host em um endereço IPv4.
+2. Tenta abrir uma conexão TCP em cada porta, com limite de 0,5 s.
+3. Considera aberta a porta que aceita a conexão.
+4. Mostra o serviço associado ao número da porta.
 
-Use somente em sistemas seus ou com autorização explícita. Você é responsável pelo uso que fizer desta ferramenta.
+## ⚠️ Limitações
+
+- Apenas TCP e IPv4.
+- O serviço não é detectado de verdade, só deduzido pelo número da porta.
+- Em redes lentas ou com firewall, portas abertas podem não aparecer.
+
+## 🗺 Roadmap
+
+- [ ] Opções de linha de comando com `argparse`
+- [ ] Exportação em JSON
+- [ ] Identificação do serviço pelo banner
+- [ ] Suporte a IPv6
+
+## 🤝 Contribuindo
+
+Sugestões e correções são bem-vindas. Abra uma *issue* descrevendo a ideia ou o problema, ou envie um *pull request*.
+
+## 👨‍💻 Autor
+
+Desenvolvido por **SEU_NOME**.
