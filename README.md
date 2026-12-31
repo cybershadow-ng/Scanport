@@ -65,7 +65,6 @@ PORTA          SERVIÇO
 ## 🗺 Roadmap
 
 - [ ] Opções de linha de comando com `argparse`
-- [ ] Exportação em JSON
 - [ ] Identificação do serviço pelo banner
 - [ ] Suporte a IPv6
 
@@ -75,4 +74,4 @@ Sugestões e correções são bem-vindas. Abra uma *issue* descrevendo a ideia o
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **SEU_NOME**.
+Desenvolvido por **Aiyran Libanori**.
